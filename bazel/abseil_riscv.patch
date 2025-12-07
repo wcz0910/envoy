@@ -1,0 +1,22 @@
+diff --git a/absl/base/internal/unscaledcycleclock.cc b/absl/base/internal/unscaledcycleclock.cc
+--- a/absl/base/internal/unscaledcycleclock.cc
++++ b/absl/base/internal/unscaledcycleclock.cc
+@@ -38,6 +38,7 @@
+ #endif
+ #endif
+ 
++#include <chrono>
+ #include "absl/base/internal/sysinfo.h"
+ 
+ namespace absl {
+@@ -124,9 +125,7 @@ double UnscaledCycleClock::Frequency() {
+ #elif defined(__riscv)
+ 
+ int64_t UnscaledCycleClock::Now() {
+-  int64_t virtual_timer_value;
+-  asm volatile("rdcycle %0" : "=r"(virtual_timer_value));
+-  return virtual_timer_value;
++  return std::chrono::steady_clock::now().time_since_epoch().count();
+ }
+ 
+ double UnscaledCycleClock::Frequency() {
